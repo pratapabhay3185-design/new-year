@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Bestie!</title>
+    <style>
+        :root {
+            --pink: #ff4757;
+            --dark: #1a1a2e;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--dark);
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .bg-animate {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+        }
+
+        #heart-container {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .heart-main {
+            font-size: 8rem;
+            animation: beat 0.8s infinite;
+            filter: drop-shadow(0 0 20px var(--pink));
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.2); }
+            40% { transform: scale(1); }
+        }
+
+        #main-card {
+            display: none;
+            width: 85%;
+            max-width: 400px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .letter { display: none; }
+        .active { display: block; animation: fadeIn 0.5s ease-in; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: #ff7f50; margin-bottom: 15px; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #eee; }
+
+        .btn {
+            background: var(--pink);
+            border: none;
+            padding: 12px 25px;
+            color: white;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .emoji-float {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop>
+        <source src="mysong.mpeg" type="audio/mpeg">
+        <source src="mysong.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-animate"></div>
+
+    <div id="heart-container" onclick="openLetter()">
+        <div class="heart-main">❤️</div>
+        <p style="letter-spacing: 2px;">CLICK TO HEAR THE SONG</p>
+    </div>
+
+    <div id="main-card">
+        <div id="step1" class="letter active">
+            <h2>To My School Sister 🎒</h2>
+            <p>Happy New Year! You are the best part of school. Thanks for being my partner in crime!</p>
+            <button class="btn" onclick="next(1)">Next Secret →</button>
+        </div>
+
+        <div id="step2" class="letter">
+            <h2>The BF Backup Plan 😂</h2>
+            <p>If your boyfriend ever makes you sad in 2026, I'm ready to fight him! Sisters before Misters! 🧹👊</p>
+            <button class="btn" onclick="next(2)">One More Thing →</button>
+        </div>
+
+        <div id="step3" class="letter">
+            <h2>I Love You! 💖</h2>
+            <p>I love you my sister! Happy New Year 2026. Let's make this the best year ever!</p>
+            <p style="font-size: 3rem; margin: 10px 0;">✨🎈🎆</p>
+            <button class="btn" onclick="location.reload()">Replay</button>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            var audio = document.getElementById('music');
+            audio.play();
+            document.getElementById('heart-container').style.display = 'none';
+            document.getElementById('main-card').style.display = 'block';
+            setInterval(createEmoji, 400);
+        }
+
+        function next(current) {
+            document.getElementById('step' + current).classList.remove('active');
+            document.getElementById('step' + (current + 1)).classList.add('active');
+        }
+
+        function createEmoji() {
+            const emojis = ['✨', '💖', '🎆', '👯‍♀️'];
+            const e = document.createElement('div');
+            e.className = 'emoji-float';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
